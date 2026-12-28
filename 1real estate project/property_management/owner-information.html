@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Management System</title>
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <section class="owner-info">
+        <h2>Owner Information</h2>
+        <section class="form-section">
+            <form id="owner-info-form">
+                <label for="owner-name">Owner Name:</label>
+                <input type="text" id="owner-name" name="owner-name" required>
+                <br><br>
+                <label for="owner-contact">Contact Information:</label>
+                <input type="text" id="owner-contact" name="owner-contact" required>
+                <br><br>
+                <label for="room-number">Room Number:</label>
+                <input type="text" id="room-number" name="room-number" required>
+                <br><br>
+                <button type="submit">Submit</button>
+            </form>
+            <div class="confirmation" id="confirmation-message" style="display: none;"></div>
+        </section>
+    </section>
+
+    <script>
+        document.getElementById('owner-info-form').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            const ownerName = document.getElementById('owner-name').value;
+            const ownerContact = document.getElementById('owner-contact').value;
+            const roomNumber = document.getElementById('room-number').value;
+
+            if (ownerName && ownerContact && roomNumber) {
+
+                const confirmationMessage = document.getElementById('confirmation-message');
+                confirmationMessage.textContent = `Owner Information Submitted Successfully! 
+                Name: ${ownerName}, Contact: ${ownerContact}, Room Number: ${roomNumber}`;
+                confirmationMessage.style.display = 'block';
+
+                document.getElementById('owner-info-form').reset();
+            } else {
+                alert('Please fill out all fields.');
+            }
+        });
+    </script>
+</body>
+</html>

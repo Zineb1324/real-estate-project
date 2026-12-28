@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facility Booking</title>
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Facility Booking</h1>
+        </header>
+
+        <section class="form-section">
+            <h2>Book a Facility</h2>
+            <form id="booking-form" onsubmit="return handleBooking(event)">
+                <label for="facility">Select Facility:</label>
+                <select id="facility" name="facility" required>
+                    <option value="conference-room">Conference Room</option>
+                    <option value="gym">Gym</option>
+                    <option value="swimming-pool">Swimming Pool</option>
+                </select>
+
+                <label for="booking-date">Booking Date:</label>
+                <input type="date" id="booking-date" name="booking-date" required>
+
+                <label for="time-slot">Select Time Slot:</label>
+                <select id="time-slot" name="time-slot" required>
+                    <option value="morning">Morning (8:00 AM - 12:00 PM)</option>
+                    <option value="afternoon">Afternoon (12:00 PM - 4:00 PM)</option>
+                    <option value="evening">Evening (4:00 PM - 8:00 PM)</option>
+                </select>
+
+                <button type="submit">Book Facility</button>
+            </form>
+            <div class="confirmation" id="confirmation-message" style="display: none;"></div>
+        </section>
+    </div>
+
+    <script>
+        function handleBooking(event) {
+            event.preventDefault(); 
+            const facility = document.getElementById('facility').value;
+            const bookingDate = document.getElementById('booking-date').value;
+            const timeSlot = document.getElementById('time-slot').value;
+
+            const confirmationMessage = document.getElementById('confirmation-message');
+            confirmationMessage.textContent = `Booking Confirmed! 
+            Facility: ${facility}, Date: ${bookingDate}, Time Slot: ${timeSlot}`;
+            confirmationMessage.style.display = 'block';
+
+            document.getElementById('booking-form').reset();
+        }
+    </script>
+</body>
+</html>

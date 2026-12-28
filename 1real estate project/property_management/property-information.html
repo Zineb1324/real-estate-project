@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Management System</title>
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+<section class="property-info">
+    <h2>Property Information</h2>
+    <section class="form-section">
+        <form id="propertyInfoForm">
+            <label for="community-name">Community Name:</label>
+            <input type="text" id="community-name" name="community-name" required>
+
+            <label for="address">Address:</label>
+            <input type="text" id="address" name="address" required>
+
+            <label for="building-details">Building Details:</label>
+            <textarea id="building-details" name="building-details" placeholder="Number of floors, type of building" required></textarea>
+
+            <label for="room-details">Room Details:</label>
+            <textarea id="room-details" name="room-details" placeholder="Room number, size" required></textarea>
+
+            <button type="submit">Submit</button>
+        </form>
+    </section>
+</section>
+
+<script>
+    document.getElementById('propertyInfoForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const communityName = document.getElementById('community-name').value;
+        const address = document.getElementById('address').value;
+        const buildingDetails = document.getElementById('building-details').value;
+        const roomDetails = document.getElementById('room-details').value;
+
+        if (!communityName || !address || !buildingDetails || !roomDetails) {
+            alert('Please fill out all fields.');
+            return;
+        }
+
+        alert(`Property Information Submitted!\nCommunity Name: ${communityName}\nAddress: ${address}\nBuilding Details: ${buildingDetails}\nRoom Details: ${roomDetails}`);
+
+        document.getElementById('propertyInfoForm').reset();
+    });
+</script>
+</body>
+</html>

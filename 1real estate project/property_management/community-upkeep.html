@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Environmental Management - Cleaning & Greening</title>
+  <style>
+    body {
+      font-family: sans-serif;
+    }
+    .container h1 {
+    color: #e7be08;
+}
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+
+    }
+
+    h1, h2 {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+    }
+
+    button {
+      background-color: #e7be08;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .completed {
+      text-decoration: line-through;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Environmental Management - Cleaning & Greening</h1>
+
+    <div id="schedule-section">
+      <h2>Scheduling</h2>
+      <form id="schedule-form">
+        <label for="task">Task:</label>
+        <input type="text" id="task" name="task" required>
+        <label for="date">Date:</label>
+        <input type="date" id="date" name="date" required>
+        <label for="time">Time:</label>
+        <input type="time" id="time" name="time" required>
+        <label for="assignedTo">Assigned To:</label>
+        <select id="assignedTo" name="assignedTo" required>
+          <option value="">Select Assignee</option>
+          <option value="Team A">Team A</option>
+          <option value="Team B">Team B</option>
+          <option value="Team C">Team C</option>
+        </select>
+        <button type="submit">Schedule Task</button>
+      </form>
+      <div id="schedule-list"></div>
+    </div>
+
+    <div id="tracking-section">
+      <h2>Tracking</h2>
+      <div id="task-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const scheduleForm = document.getElementById('schedule-form');
+    const scheduleList = document.getElementById('schedule-list');
+    const taskList = document.getElementById('task-list');
+
+    scheduleForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const task = document.getElementById('task').value;
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+      const assignedTo = document.getElementById('assignedTo').value;
+
+      const scheduleItem = document.createElement('li');
+      scheduleItem.textContent = `${task} - ${date} ${time} (Assigned to: ${assignedTo})`;
+      scheduleList.appendChild(scheduleItem);
+
+
+      document.getElementById('task').value = '';
+      document.getElementById('date').value = '';
+      document.getElementById('time').value = '';
+      document.getElementById('assignedTo').value = '';
+    });
+
+    const sampleTasks = [
+      { task: 'Clean Park A', date: '2024-12-29', time: '09:00', assignedTo: 'Team A', completed: false },
+      { task: 'Trim Hedges in Area B', date: '2024-12-30', time: '14:00', assignedTo: 'Team B', completed: true },
+    ];
+
+    sampleTasks.forEach((task) => {
+      const taskItem = document.createElement('li');
+      taskItem.textContent = `${task.task} - ${task.date} ${task.time} (Assigned to: ${task.assignedTo})`;
+      if (task.completed) {
+        taskItem.classList.add('completed');
+      }
+      taskList.appendChild(taskItem);
+    });
+
+    taskList.addEventListener('click', (event) => {
+      if (event.target.tagName === 'LI') {
+        event.target.classList.toggle('completed');
+
+      }
+    });
+  </script>
+</body>
+</html>

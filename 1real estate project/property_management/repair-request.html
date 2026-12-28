@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repair Request</title>
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Repair Request</h1>
+        </header>
+
+        <section class="form-section">
+            <form id="repairRequestForm" onsubmit="return handleRepairRequest(event)">
+                <label for="repair-type">Repair Type:</label>
+                <select id="repair-type" name="repair-type" required>
+                    <option value="plumbing">Plumbing</option>
+                    <option value="electrical">Electrical</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <label for="repair-description">Description:</label>
+                <textarea id="repair-description" name="repair-description" placeholder="Describe the issue" required></textarea>
+
+                <button type="submit">Submit Repair Request</button>
+            </form>
+            <div class="confirmation" id="confirmation-message" style="display: none;"></div>
+        </section>
+    </div>
+
+    <script>
+        function handleRepairRequest(event) {
+            event.preventDefault(); 
+            const repairType = document.getElementById('repair-type').value;
+            const repairDescription = document.getElementById('repair-description').value;
+
+            const confirmationMessage = document.getElementById('confirmation-message');
+            confirmationMessage.textContent = `Repair Request Submitted Successfully! 
+            Type: ${repairType}, Description: ${repairDescription}`;
+            confirmationMessage.style.display = 'block';
+
+            document.getElementById('repairRequestForm').reset();
+        }
+    </script>
+</body>
+</html>
+ ⬤

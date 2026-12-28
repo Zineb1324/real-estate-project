@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance and Support</title>
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Maintenance and Support</h1>
+        </header>
+
+        <section class="form-section">
+            <h2>Support Contact</h2>
+            <p>If you encounter any issues or need help with the system, please reach out to our support team:</p>
+
+            <ul>
+                <li><strong>Support Email:</strong> homeland@gmail.com</li>
+                <li><strong>Support Phone:</strong> +86 15031530607</li>
+                <li><strong>Live Chat:</strong> Available 24/7 on the website</li>
+            </ul>
+
+            <h2>Common Issues</h2>
+            <ul>
+                <li>
+                    <strong>Issue 1:</strong> System Login Problems
+                    <div>
+                        <label for="issue1"></label>
+                        <textarea id="issue1" name="issue1" placeholder="Describe the issue" required></textarea>
+                        <br>
+                        <button type="button" onclick="submitIssue('issue1')">Submit</button>
+                    </div>
+                </li>
+                <li>
+                    <strong>Issue 2:</strong> Property Fee Calculations
+                    <div>
+                        <label for="issue2"></label>
+                        <textarea id="issue2" name="issue2" placeholder="Describe the issue" required></textarea>
+                        <br>
+                        <button type="button" onclick="submitIssue('issue2')">Submit</button>
+                    </div>
+                </li>
+            </ul>
+
+            <p>If you need further assistance, please submit a support ticket via our contact page.</p>
+            <div class="confirmation" id="confirmation-message" style="display: none;"></div>
+        </section>
+    </div>
+
+    <script>
+        function submitIssue(issueId) {
+            const issueDescription = document.getElementById(issueId).value;
+
+            if (issueDescription.trim() === "") {
+                alert("Please describe the issue before submitting.");
+                return;
+            }
+
+            const confirmationMessage = document.getElementById('confirmation-message');
+            confirmationMessage.textContent = `Your issue has been submitted successfully! 
+            Description: ${issueDescription}`;
+            confirmationMessage.style.display = 'block';
+
+            document.getElementById(issueId).value = '';
+        }
+    </script>
+</body>
+</html>

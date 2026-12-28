@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Safety Management System</title>
+        <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Community Safety Management System</h1>
+        </header>
+
+        <main>
+            <section id="monitoring">
+                <h2>Monitoring System</h2>
+                <div class="video-feed">
+                    <div class="camera" id="camera1">
+                        <p>Camera 1: Front Entrance</p >
+                        <img src="front-camera.jpg" alt="Camera Feed">
+                    </div>
+                    <div class="camera" id="camera2">
+                        <p>Camera 2: Parking Lot</p >
+                        <img src="parking-camera.jpg" alt="Camera Feed">
+                    </div>
+                </div>
+            </section>
+
+            <section id="access-control">
+                <h2>Access Control System</h2>
+                <form id="access-form">
+                    <label for="visitor-name">Visitor Name:</label>
+                    <input type="text" id="visitor-name" required placeholder="Enter visitor's name">
+                    <label for="visit-purpose">Purpose of Visit:</label>
+                    <input type="text" id="visit-purpose" required placeholder="Enter purpose of visit">
+                    <button type="submit" onclick="requestAccess()">Request Access</button>
+                </form>
+            </section>
+
+            <section id="visitor-registration">
+                <h2>Visitor Registration</h2>
+                <form id="visitor-form">
+                    <label for="registered-visitor-name">Visitor Name:</label>
+                    <input type="text" id="registered-visitor-name" required placeholder="Enter visitor's name">
+                    <button type="submit" onclick="registerVisitor()">Register Visitor</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function requestAccess() {
+            const visitorName = document.getElementById('visitor-name').value;
+            const visitPurpose = document.getElementById('visit-purpose').value;
+
+            if (!visitorName || !visitPurpose) {
+                alert('Please enter visitor name and purpose of visit.');
+                return;
+            }
+
+            console.log('Access Request Submitted:', visitorName, visitPurpose);
+            alert('Access request submitted successfully.');
+
+            document.getElementById('visitor-name').value = '';
+            document.getElementById('visit-purpose').value = '';
+        }
+
+        function registerVisitor() {
+            const visitorName = document.getElementById('registered-visitor-name').value;
+
+            if (!visitorName) {
+                alert('Please enter visitor name.');
+                return;
+            }
+
+            console.log('Visitor Registered:', visitorName);
+            alert('Visitor registered successfully.');
+
+            document.getElementById('registered-visitor-name').value = '';
+        }
+    </script>
+</body>
+</html>

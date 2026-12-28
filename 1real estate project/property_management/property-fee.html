@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Fee Management</title>
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Property Fee Management</h1>
+        </header>
+
+        <section class="form-section">
+            <form id="feeInfoForm">
+                <label for="property-area">Property Area (sq meters):</label>
+                <input type="number" id="property-area" name="property-area" required>
+
+                <label for="floor">Floor:</label>
+                <input type="number" id="floor" name="floor" required>
+
+                <label for="electricity">Electricity Usage:</label>
+                <input type="number" id="electricity" name="electricity" required>
+
+                <label for="water">Water Usage:</label>
+                <input type="number" id="water" name="water" required>
+
+                <button type="submit">Calculate Fee</button>
+            </form>
+        </section>
+    </div>
+
+    <script>
+        document.getElementById('feeInfoForm').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            const propertyArea = parseFloat(document.getElementById('property-area').value);
+            const floor = parseFloat(document.getElementById('floor').value);
+            const electricity = parseFloat(document.getElementById('electricity').value);
+            const water = parseFloat(document.getElementById('water').value);
+
+            const areaRate = 5; 
+            const floorRate = 10; 
+            const electricityRate = 0.5;
+            const waterRate = 0.3;
+
+            const totalFee = (propertyArea * areaRate) + (floor * floorRate) + (electricity * electricityRate) + (water * waterRate);
+
+            alert(`Total Fee: $${totalFee.toFixed(2)}`);
+        });
+    </script>
+</body>
+</html>
